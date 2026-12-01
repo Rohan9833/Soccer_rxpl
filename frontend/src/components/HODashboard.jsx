@@ -12,6 +12,7 @@ const HO_IMAGES = [
 function HOImageShowcase() {
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [isHovered, setIsHovered] = useState(false);
 
   const showImage = (next, dir = 1) => {
     setDirection(dir);
@@ -19,12 +20,20 @@ function HOImageShowcase() {
   };
 
   useEffect(() => {
-    const timer = window.setInterval(() => showImage(active + 1, 1), 5000);
+    if (isHovered) return undefined;
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setActive((current) => (current + 1) % HO_IMAGES.length);
+    }, 5000);
     return () => window.clearInterval(timer);
-  }, [active]);
+  }, [active, isHovered]);
 
   return (
-    <div className="relative">
+    <div
+      className="relative"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <div aria-hidden="true" className="absolute -inset-8 -z-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(139,61,255,0.45),transparent)] blur-2xl" />
       <div className="relative overflow-hidden rounded-2xl touch-pan-y">
         <div className="relative aspect-[16/10] w-full">
