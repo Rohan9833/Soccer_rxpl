@@ -33,6 +33,9 @@ function HOImageShowcase() {
       className="relative"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onTouchStart={() => setIsHovered(true)}
+      onTouchEnd={() => setIsHovered(false)}
+      onTouchCancel={() => setIsHovered(false)}
     >
       <div aria-hidden="true" className="absolute -inset-8 -z-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(139,61,255,0.45),transparent)] blur-2xl" />
       <div className="relative overflow-hidden rounded-2xl touch-pan-y">
