@@ -1227,60 +1227,59 @@
 }
 
 
-/* Restore floating callouts and feature chips in the mobile app showcase. */
-@media (max-width: 767px) {
-  #app .app-mobile-phone {
-    position: relative !important;
-  }
-  #app .app-mobile-floating-callouts {
+/* Floating app callouts are now positioned around the desktop showcase stage. */
+@media (min-width: 768px) {
+  #app .app-stage-floating-callouts {
     position: absolute;
     inset: 0;
     z-index: 10;
     pointer-events: none;
     overflow: visible;
   }
-  #app .app-mobile-floating-callout {
+  #app .app-stage-floating-callout {
     position: absolute;
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 6px 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 999px;
     background: rgba(27, 17, 47, 0.88);
-    box-shadow: 0 5px 18px rgba(0,0,0,0.28);
-    color: rgba(255,255,255,0.92);
-    font-size: clamp(0.48rem, 2.1vw, 0.62rem);
+    box-shadow: 0 7px 24px rgba(0,0,0,0.3);
+    color: rgba(255,255,255,0.94);
+    font-size: 0.78rem;
     font-weight: 700;
     line-height: 1;
     white-space: nowrap;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(9px);
   }
-  #app .app-mobile-floating-callout svg {
-    width: 12px;
-    height: 12px;
-    flex: 0 0 12px;
+  #app .app-stage-floating-callout svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
     color: #ff45ba;
   }
-  #app .app-mobile-callout-live {
-    left: -3%;
-    top: 27%;
+  #app .app-stage-callout-live {
+    left: 2%;
+    top: 33%;
     animation: appCalloutFloat 3.8s ease-in-out infinite;
   }
-  #app .app-mobile-callout-teams {
-    right: -3%;
-    top: 12%;
+  #app .app-stage-callout-teams {
+    right: 2%;
+    top: 19%;
     animation: appCalloutFloat 4.2s ease-in-out infinite -1.1s;
   }
-  #app .app-mobile-callout-goal {
-    right: -2%;
-    bottom: 22%;
+  #app .app-stage-callout-goal {
+    right: 5%;
+    bottom: 23%;
     animation: appCalloutFloat 3.6s ease-in-out infinite -0.6s;
   }
-  @keyframes appCalloutFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-  }
+}
+@keyframes appCalloutFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@media (max-width: 767px) {
   #app .app-mobile-screen-tags {
     display: flex;
     flex-wrap: wrap;
@@ -1302,18 +1301,5 @@
   }
 }
 @media (max-width: 360px) {
-  #app .app-mobile-floating-callout {
-    padding: 5px 6px;
-    gap: 3px;
-    font-size: 0.43rem;
-  }
-  #app .app-mobile-floating-callout svg {
-    width: 10px;
-    height: 10px;
-    flex-basis: 10px;
-  }
-  #app .app-mobile-callout-live { left: 0; }
-  #app .app-mobile-callout-teams { right: 0; }
-  #app .app-mobile-callout-goal { right: 0; }
   #app .app-mobile-screen-tags li { font-size: 0.42rem; padding: 3px 4px; }
 }
