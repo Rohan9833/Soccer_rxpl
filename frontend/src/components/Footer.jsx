@@ -64,7 +64,7 @@ export default function Footer() {
           <p>
             Sales Soccer is a product of{' '}
             <span className="font-bold tracking-tight text-gray-900">
-              digi<span className="text-pink-electric">LATERAL</span>
+              digiLATERAL
             </span>
             . © {year} digiLATERAL. All rights reserved.
           </p>
@@ -78,9 +78,7 @@ export default function Footer() {
                 Privacy Policy
               </button>
             )}
-            <a href="#demo" className="transition hover:text-white">
-              Contact us
-            </a>
+            
           </div>
         </div>
       </div>

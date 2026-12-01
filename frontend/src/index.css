@@ -229,12 +229,13 @@
     background: #ffffff !important;
   }
   header #mobile-menu a {
-    color: #2a0b4a !important;
+    color: linear-gradient(100deg, #8b3dff 0%, #c21d8f 55%, #ff3ea5 100%) !important;
     border-color: rgba(42, 11, 74, 0.12) !important;
     font-size: 1.55rem !important;
     padding-block: 0.8rem !important;
   }
   header #mobile-menu .btn-primary {
+    color: #fff !important;
     font-size: 0.95rem !important;
     padding-block: 0.8rem !important;
   }

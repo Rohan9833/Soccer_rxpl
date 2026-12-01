@@ -559,7 +559,7 @@ export default function GameExperience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.12 }}
-              className="game-card glass group relative flex min-h-[150px] items-center overflow-hidden p-5 sm:p-7 min-h-[0px]"
+              className="game-card glass group relative flex min-h-[150px] items-center overflow-hidden p-5 sm:p-7 lg:min-h-[0px]"
             >
               <div
                 aria-hidden="true"

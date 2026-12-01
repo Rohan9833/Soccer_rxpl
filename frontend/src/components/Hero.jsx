@@ -93,7 +93,7 @@ export default function Hero({ ready = true }) {
             </a>
           </motion.div>
 
-          <motion.ul
+          {/* <motion.ul
             variants={fadeUp}
             initial="hidden"
             animate={ready ? 'show' : 'hidden'}
@@ -106,7 +106,7 @@ export default function Hero({ ready = true }) {
                 {t}
               </li>
             ))}
-          </motion.ul>
+          </motion.ul> */}
         </div>
 
         {/* Device */}

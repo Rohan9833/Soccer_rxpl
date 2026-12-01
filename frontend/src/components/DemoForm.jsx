@@ -209,9 +209,9 @@ export default function DemoForm() {
                     </>
                   )}
                 </button>
-                <p className="mt-4 text-center text-xs text-white/45">
+                {/* <p className="mt-4 text-center text-xs text-white/45">
                   We use these details only to respond to your demo request.
-                </p>
+                </p> */}
               </motion.form>
             )}
           </AnimatePresence>
