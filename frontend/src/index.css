@@ -1225,3 +1225,87 @@
     font-size: 85%;
   }
 }
+
+
+/* Restore floating callouts and feature chips in the mobile app showcase. */
+@media (max-width: 767px) {
+  #app .app-mobile-phone {
+    position: relative !important;
+  }
+  #app .app-mobile-floating-callouts {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+  #app .app-mobile-floating-callout {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(27, 17, 47, 0.88);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.28);
+    color: rgba(255,255,255,0.92);
+    font-size: clamp(0.48rem, 2.1vw, 0.62rem);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+  }
+  #app .app-mobile-floating-callout svg {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    color: #ff45ba;
+  }
+  #app .app-mobile-callout-live {
+    left: -9%;
+    top: 27%;
+  }
+  #app .app-mobile-callout-teams {
+    right: -8%;
+    top: 12%;
+  }
+  #app .app-mobile-callout-goal {
+    right: -5%;
+    bottom: 22%;
+  }
+  #app .app-mobile-screen-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin: 7px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  #app .app-mobile-screen-tags li {
+    border: 1px solid rgba(255, 62, 165, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 62, 165, 0.1);
+    padding: 3px 5px;
+    color: rgba(255,255,255,0.88);
+    font-size: clamp(0.42rem, 1.8vw, 0.55rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+}
+@media (max-width: 360px) {
+  #app .app-mobile-floating-callout {
+    padding: 5px 6px;
+    gap: 3px;
+    font-size: 0.43rem;
+  }
+  #app .app-mobile-floating-callout svg {
+    width: 10px;
+    height: 10px;
+    flex-basis: 10px;
+  }
+  #app .app-mobile-callout-live { left: -6%; }
+  #app .app-mobile-callout-teams { right: -5%; }
+  #app .app-mobile-callout-goal { right: -3%; }
+  #app .app-mobile-screen-tags li { font-size: 0.42rem; padding: 3px 4px; }
+}
