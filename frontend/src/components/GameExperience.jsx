@@ -559,7 +559,7 @@ export default function GameExperience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.12 }}
-              className="game-card glass group relative flex min-h-[150px] items-center overflow-hidden p-5 sm:p-7"
+              className="game-card glass group relative flex min-h-[150px] items-center overflow-hidden p-5 sm:p-7 min-h-[0px]"
             >
               <div
                 aria-hidden="true"
@@ -573,10 +573,10 @@ export default function GameExperience() {
                   <h3 className="game-card-title headline text-3xl sm:text-4xl">
                     {c.name}
                   </h3>
-                  <p className="game-card-line mt-1 font-display text-base font-semibold uppercase tracking-wide text-pink-electric">
+                  {/* <p className="game-card-line mt-1 font-display text-base font-semibold uppercase tracking-wide text-pink-electric">
                     {c.line}
-                  </p>
-                  <p className="game-card-copy mt-2 text-sm text-white/70">{c.text}</p>
+                  </p> */}
+                  {/* <p className="game-card-copy mt-2 text-sm text-white/70">{c.text}</p> */}
                   {/* <p className="game-card-mobile-copy hidden">
                     {i === 0
                       ? "Log field activities like calls, visits, and demos."
@@ -617,7 +617,7 @@ export default function GameExperience() {
         {/* <p className="mobile-performance-caption hidden">
           Live Field Performance
         </p>{" "} */}
-        <ol className="game-journey mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
+        {/* <ol className="game-journey mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
           {JOURNEY.map((s, i) => (
             <li
               key={s.label}
@@ -636,7 +636,7 @@ export default function GameExperience() {
               </span>
             </li>
           ))}
-        </ol>
+        </ol> */}
         <p className="mt-6 text-center font-display text-xl font-semibold uppercase tracking-wider text-white/60">
           Earn Dribbles. Score Goals. Lead your team.
         </p>
