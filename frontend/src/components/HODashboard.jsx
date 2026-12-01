@@ -95,7 +95,7 @@ export default function HODashboard() {
               Complete Visibility. <span className="text-gradient pr-2">Centralised Control.</span>
             </h2>
             <p className="mt-5 max-w-xl text-lg text-white/70 lg:whitespace-nowrap">
-              A separate Head Office portal gives pharma brand managers and authorised HO users a clear view of every<br className='hidden lg:block' />
+              A separate Head Office portal gives pharma brand managers and authorised HO users a clear view of every <br className='hidden lg:block' />
               brand drive, along with the controls to run it.
             </p>
             <ul className="mt-8 grid w-full min-w-0 grid-cols-2 gap-2 lg:flex lg:flex-col lg:space-y-3 lg:gap-0">

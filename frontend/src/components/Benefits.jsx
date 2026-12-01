@@ -10,9 +10,9 @@ export default function Benefits() {
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow justify-center">Built for Pharma Brand Managers</p>
           <h2 className="headline mt-4 text-[clamp(2.6rem,6vw,4.8rem)]">
-            Bring More Energy to <span className="text-gradient pr-2">Every Brand Drive.</span>
+            Bring More Energy to <span className="text-gradient pr-2">Every Brand  Drive.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">
+          <p className="mx-auto mt-5 max-w-xl text-lg text-white/70 lg:whitespace-nowrap">
             Built for Prescription, POB, Conversion, Camp and other activity-led campaigns.
           </p>
         </div>
