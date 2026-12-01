@@ -117,15 +117,22 @@ export default function AppShowcase() {
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
               onTouchStart={(event) => {
+                setIsHovered(true);
                 mobileSwipeStart.current = event.changedTouches[0]?.clientX ?? null;
               }}
               onTouchEnd={(event) => {
                 const startX = mobileSwipeStart.current;
                 const endX = event.changedTouches[0]?.clientX;
                 mobileSwipeStart.current = null;
-                if (startX == null || endX == null) return;
-                const delta = endX - startX;
-                if (Math.abs(delta) > 45) go(delta < 0 ? index + 1 : index - 1);
+                if (startX != null && endX != null) {
+                  const delta = endX - startX;
+                  if (Math.abs(delta) > 45) go(delta < 0 ? index + 1 : index - 1);
+                }
+                setIsHovered(false);
+              }}
+              onTouchCancel={() => {
+                mobileSwipeStart.current = null;
+                setIsHovered(false);
               }}
             >
               <AnimatePresence mode="wait" initial={false} custom={direction}>
