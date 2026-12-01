@@ -28,6 +28,7 @@ export default function AppShowcase() {
   const mobileTabsRef = useRef(null);  const mobileSwipeStart = useRef(null);
   const screen = APP_SCREENS[index];
   const [mobileLandscape, setMobileLandscape] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   // On the final mobile showcase screen, repeatedly rotate only the screenshot:
   // hold portrait for 1.5s, landscape for 4s, then repeat.
@@ -56,6 +57,13 @@ export default function AppShowcase() {
       return [n, n > cur || (cur === total - 1 && n === 0) ? 1 : -1];
     });
   }, []);
+
+  // Auto-advance through the app screens, pausing while the showcase is hovered.
+  useEffect(() => {
+    if (isHovered) return undefined;
+    const timer = window.setInterval(() => go(index + 1), 5000);
+    return () => window.clearInterval(timer);
+  }, [index, isHovered, go]);
 
   // Preload neighbouring screenshots so switching feels instant
   useEffect(() => {
@@ -106,6 +114,8 @@ export default function AppShowcase() {
           <div className="app-mobile-showcase-grid">
             <div
               className="app-mobile-phone"
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
               onTouchStart={(event) => {
                 mobileSwipeStart.current = event.changedTouches[0]?.clientX ?? null;
               }}
@@ -232,6 +242,8 @@ export default function AppShowcase() {
           <div className="relative">
             <div
               id="app-stage"
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
               role="tabpanel"
               aria-live="polite"
               aria-label={`${screen.title} (${index + 1} of ${total})`}
