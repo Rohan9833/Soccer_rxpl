@@ -284,6 +284,32 @@
   #top .hero-device > div:first-child {
     filter: drop-shadow(0 12px 25px rgba(255, 62, 165, 0.18));
   }
+  /* Hero floating chips: restore around the phone on mobile */
+  #top .hero-floating-chip {
+    z-index: 20 !important;
+    gap: 5px !important;
+    padding: 6px 8px !important;
+    border-radius: 12px !important;
+    font-size: 8px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+  #top .hero-floating-chip svg {
+    width: 11px !important;
+    height: 11px !important;
+  }
+  #top .hero-device .hero-floating-chip.-left-24 {
+    left: -24% !important;
+    top: 36% !important;
+  }
+  #top .hero-device .hero-floating-chip.-right-10 {
+    right: -4% !important;
+    top: 5% !important;
+  }
+  #top .hero-device .hero-floating-chip.-right-6 {
+    right: -5% !important;
+    bottom: 13% !important;
+  }
   #top .hero-description {
     position: relative;
     z-index: 2;
