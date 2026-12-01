@@ -76,7 +76,7 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Header logoVisible={introDone} />
+      <Header logoVisible={introDone} visible={introDone} />
       <main id="main">
         <Hero ready={introDone} />
         <GameExperience />
