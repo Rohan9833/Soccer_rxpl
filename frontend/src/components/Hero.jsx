@@ -21,7 +21,7 @@ function FloatingChip({ className, children, delay = 0 }) {
         scale: { delay: 0.9 + delay, duration: 0.5 },
         y: { delay: 1.4 + delay, duration: 5, repeat: Infinity, ease: 'easeInOut' },
       }}
-      className={`glass absolute z-20 hidden items-center gap-2.5 !rounded-2xl px-4 py-3 text-sm font-semibold md:flex ${className}`}
+      className={`glass hero-floating-chip absolute z-20 flex items-center gap-2.5 !rounded-2xl px-4 py-3 text-sm font-semibold ${className}`}
     >
       {children}
     </motion.div>
