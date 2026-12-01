@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import { NAV_LINKS } from '../data/content';
 
-export default function Header({ logoVisible = true }) {
+export default function Header({ logoVisible = true, visible = true }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -38,9 +38,9 @@ export default function Header({ logoVisible = true }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[1000] border-b border-violet-royal/10 bg-white transition-shadow duration-300 ${
+      className={`fixed inset-x-0 top-0 z-[1000] border-b border-violet-royal/10 bg-white transition-[opacity,box-shadow] duration-300 ${
         scrolled || open ? 'shadow-[0_10px_30px_-12px_rgba(42,11,74,0.55)]' : ''
-      }`}
+      } ${visible ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
     >
       <div className="container-x flex h-[72px] z-10 items-center justify-between gap-6">
         <a href="#top" aria-label="Sales Soccer: back to top" onClick={() => setOpen(false)}>
