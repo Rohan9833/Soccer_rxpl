@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Smartphone, RotateCcw, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Smartphone, RotateCcw, Sparkles, Activity, Users, Trophy } from 'lucide-react';
 import IPhoneMockup from './IPhoneMockup';
 import LandscapeIPhoneMockup from './LandscapeIPhoneMockup';
 import { APP_SCREENS } from '../data/content';
@@ -149,6 +149,11 @@ export default function AppShowcase() {
                   <IPhoneMockup src={screen.src} alt={`Sales Soccer app: ${screen.title} screen`} priority={index === 0} rotateScreen={mobileLandscape} />
                 </motion.div>
               </AnimatePresence>
+              <div className="app-mobile-floating-callouts" aria-hidden="true">
+                <div className="app-mobile-floating-callout app-mobile-callout-live"><Activity /> <span>Live match scores</span></div>
+                <div className="app-mobile-floating-callout app-mobile-callout-teams"><Users /> <span>Team vs Team</span></div>
+                <div className="app-mobile-floating-callout app-mobile-callout-goal"><Trophy /> <span>Goal!</span></div>
+              </div>
             </div>
             <div className="app-mobile-right-column">
               <AnimatePresence mode="wait" initial={false}>
@@ -164,6 +169,9 @@ export default function AppShowcase() {
                   <p className="app-mobile-screen-count">Screen {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</p>
                   <h3>{screen.title}</h3>
                   <p className="app-mobile-screen-description">{screen.description}</p>
+                  <ul className="app-mobile-screen-tags">
+                    {screen.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
                 </motion.div>
               </AnimatePresence>
             </div>
