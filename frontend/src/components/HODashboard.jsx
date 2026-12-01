@@ -11,25 +11,46 @@ const HO_IMAGES = [
 
 function HOImageShowcase() {
   const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState(1);
+
+  const showImage = (next, dir) => {
+    setDirection(dir);
+    setActive((next + HO_IMAGES.length) % HO_IMAGES.length);
+  };
 
   useEffect(() => {
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % HO_IMAGES.length), 5000);
+    const timer = window.setInterval(() => {
+      showImage(active + 1, 1);
+    }, 5000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [active]);
 
   return (
     <div className="relative">
       <div aria-hidden="true" className="absolute -inset-8 -z-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(139,61,255,0.45),transparent)] blur-2xl" />
-      <div className="relative overflow-hidden rounded-2xl">
-        <motion.img
-          key={HO_IMAGES[active].src}
-          src={HO_IMAGES[active].src}
-          alt={HO_IMAGES[active].alt}
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="block h-auto w-full object-contain"
-        />
+      <div className="relative overflow-hidden rounded-2xl touch-pan-y">
+        <motion.div
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.08}
+          onDragEnd={(_, info) => {
+            if (info.offset.x < -45) showImage(active + 1, 1);
+            else if (info.offset.x > 45) showImage(active - 1, -1);
+          }}
+          className="cursor-grab active:cursor-grabbing"
+          style={{ touchAction: 'pan-y' }}
+        >
+          <motion.img
+            key={HO_IMAGES[active].src}
+            src={HO_IMAGES[active].src}
+            alt={HO_IMAGES[active].alt}
+            initial={{ opacity: 0, x: direction * 36 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            draggable={false}
+            className="block h-auto w-full select-none object-contain"
+          />
+        </motion.div>
       </div>
       <div className="mt-4 flex items-center justify-center gap-2">
         {HO_IMAGES.map((image, index) => (
@@ -38,8 +59,8 @@ function HOImageShowcase() {
             type="button"
             aria-label={`Show Head Office screen ${index + 1}`}
             aria-current={active === index ? 'true' : undefined}
-            onClick={() => setActive(index)}
-            className={`h-2.5 rounded-full transition-all duration-300 ${active === index ? 'w-7 bg-pink-electric' : 'w-2.5 bg-white/30 hover:bg-white/60'}`}
+            onClick={() => showImage(index, index > active ? 1 : -1)}
+            className={`h-2.5 rounded-full transition-all duration-200 ${active === index ? 'w-7 bg-pink-electric' : 'w-2.5 bg-white/30 hover:bg-white/60'}`}
           />
         ))}
       </div>
