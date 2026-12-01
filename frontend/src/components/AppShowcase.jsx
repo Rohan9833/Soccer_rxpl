@@ -149,11 +149,6 @@ export default function AppShowcase() {
                   <IPhoneMockup src={screen.src} alt={`Sales Soccer app: ${screen.title} screen`} priority={index === 0} rotateScreen={mobileLandscape} />
                 </motion.div>
               </AnimatePresence>
-              <div className="app-mobile-floating-callouts" aria-hidden="true">
-                <div className="app-mobile-floating-callout app-mobile-callout-live"><Activity /> <span>Live match scores</span></div>
-                <div className="app-mobile-floating-callout app-mobile-callout-teams"><Users /> <span>Team vs Team</span></div>
-                <div className="app-mobile-floating-callout app-mobile-callout-goal"><Trophy /> <span>Goal!</span></div>
-              </div>
             </div>
             <div className="app-mobile-right-column">
               <AnimatePresence mode="wait" initial={false}>
@@ -286,6 +281,11 @@ export default function AppShowcase() {
                   <Device screen={screen} priority={index === 0} />
                 </motion.div>
               </AnimatePresence>
+              <div className="app-stage-floating-callouts relative z-10 lg:[transform:perspective(1600px)_rotateY(-12deg)_rotateX(4deg)]" aria-hidden="true">
+                <div className="app-stage-floating-callout app-stage-callout-live"><Activity /> <span>Live match scores</span></div>
+                <div className="app-stage-floating-callout app-stage-callout-teams"><Users /> <span>Team vs Team</span></div>
+                <div className="app-stage-floating-callout app-stage-callout-goal"><Trophy /> <span>Goal!</span></div>
+              </div>
             </div>
 
             {/* Arrows + dots */}
